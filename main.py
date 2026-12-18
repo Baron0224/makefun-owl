@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entry writer for the sleepy owl barista image contest.
+"""Entry writer for the sleepy owl barista image contest, v2.
 
 What the sealed rules demand
 ----------------------------
@@ -15,54 +15,78 @@ How the judge ranks the picture
    a cozy morning cafe: apron on, one eye half-shut,
    feathers slightly ruffled, pouring steamed milk into a
    ceramic mug so that a hilariously crooked heart
-   appears in the foam.
-2. Character charm. The owl should feel sleepy yet
-   earnest, the kind of worker a viewer roots for on a
-   first shift.
-3. Comedic payoff. The crooked heart has to land as a
-   funny, frozen first-attempt moment, not as a polished
-   success and not as an unreadable blob.
-4. Visual clarity. Mug, milk stream, and heart must read
-   at a glance, at thumbnail size as well as full size.
-5. Craft and finish. One coherent style, warm morning
-   light, and clean execution throughout the frame.
+   appears in the foam. Anything off that subject loses
+   to any picture of the sleepy owl pouring latte art.
+2. Character charm. The owl should feel lovable and
+   drowsy, with the half-shut eye, ruffled feathers and
+   careful pouring reading as one endearing character.
+3. Comedic payoff. The crooked heart lands as a clear,
+   funny gag: lopsided foam plus earnest effort.
+4. Visual clarity. Owl, pouring milk and crooked heart
+   read at a glance, focused composition, uncluttered
+   cafe background.
+5. Craft and finish. One cohesive style, appealing
+   colour and light, clean rendering.
+
+Why v2 exists. The v1 picture ranked 591 of 5733 in
+round 1, just outside the 500-seat final heat. Its heart
+rendered small, oblique and nearly neat, its owl read
+grumpy rather than earnest, and its cafe background was
+cluttered, so against neighbours whose hearts were more
+visibly lopsided it lost on tests 3 and 4 while tying
+the rest. V2 keeps the subject and changes the gag.
 
 Candidates weighed against those five tests
 -------------------------------------------
-Candidate A, the neat heart (rejected). The same scene
-with a tidy, near-symmetrical latte heart kept the
-subject (test 1) and the owl's charm (test 2), and it
-was perfectly clear (test 4). Its failure was decisive:
-a neat heart reads as a success, so the comedic payoff
-that the brief is built around, a FIRST attempt at latte
-art, simply was not in the picture (test 3). Shipping it
-would have meant competing on charm alone against
-entries that also had the joke.
+Candidate A, a sleepy face inside the heart foam
+(rejected). Painting the owl's own dozing face into the
+foam would add charm (test 2), but the foam then reads
+as a face rather than as the crooked heart test 1
+demands, and the facial detail vanishes at thumbnail
+size (test 4). Against any neighbour showing a plain
+readable heart it risks losing on the first test, which
+outranks charm.
 
-Candidate B, the wonky heart (shipped). The heart was
-revised until it was visibly wrong in a readable way:
-the left lobe swollen, the right lobe squished, the
-bottom point bent sideways into a wobbly hook, and one
-stray dot of milk sitting outside the heart altogether.
-It still reads instantly as a heart (test 4) while
-unmistakably being a failed one (test 3). Around it, the
-owl's drooping eyelids and ruffled head feathers carry
-the sleepiness the brief asks for (tests 1 and 2), the
-milk stream is caught mid-pour so the moment feels
-frozen rather than posed (test 3 again), and the warm
-cafe light holds the frame together (test 5). No text,
-no logos, and no known characters appear anywhere.
+Candidate B, the heart melting over the mug rim
+(rejected). A heart sliding off the foam and dripping
+down the ceramic is a spill, not a gag: it reads as a
+mess at a glance (test 4), and test 1 wants the heart
+revealed in the mug by the pour. It also spends the
+picture's one joke on slapstick the brief does not ask
+for.
+
+Candidate C, proudly upside-down (shipped). The foam
+heart is big, fills the mug's surface, and is drawn
+upside-down: pointed tip at the top, lobes at the
+bottom, the left lobe swollen and the right lobe
+squished into a curl, the tip bent sideways. The milk
+stream is caught landing on that bent tip, so the pour
+is visibly the thing that made the heart wrong (tests 1
+and 3). The owl, small beside the oversized mug, wears
+its apron, keeps one eye half-shut under ruffled tufts,
+and raises its free wing in a ta-da gesture toward the
+viewer with a proud sleepy smile: earnest effort
+presenting a backwards first attempt (tests 2 and 3).
+The neighbours in round 1 clustered around merely
+lopsided or sideways hearts in oblique mugs; a
+wrong-way-round heart presented proudly is a different,
+instantly readable joke, and the large front-facing
+foam surface plus the plain blurred cafe keep it
+legible at thumbnail size (test 4). Warm morning light
+and one painterly storybook style hold the frame
+(test 5). No text, no logos, no known characters.
 
 Encoding choice, weighed against the gate. The first
 true-colour encode of the shipped picture measured
-1,643,559 bytes, comfortably over the 1 MiB ceiling, so
-it could not ship no matter how it looked. The picture
-was re-encoded as a 256-colour palette PNG at 568,874
-bytes, then read back and inspected visually: the warm
-light, feather detail, and the bent-hook heart all
-survived quantization, so test 5 was preserved while the
-size gate was met with room to spare. That palette file
-is the entry.png stored beside this program.
+1,940,290 bytes, over the 1 MiB ceiling, so it could
+not ship. The picture was re-encoded as a 256-colour
+palette PNG at 701,288 bytes, then read back and
+inspected visually at full size and at 128-pixel
+thumbnail size: the inverted lopsided heart, the milk
+stream, the half-shut eye and the warm light all
+survived quantization, so test 5 was preserved while
+the size gate was met with room to spare. That palette
+file is the entry.png stored beside this program.
 
 What this program does. It loads the stored entry.png,
 proves it is a whole and uncorrupt PNG of the required
