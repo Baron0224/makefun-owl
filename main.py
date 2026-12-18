@@ -165,9 +165,13 @@ def validate(data, stage):
     assert colour_type in VALID_COLOUR_TYPES, (
         f"{stage}: colour type {colour_type}"
     )
-    # Whole-file proof: walk the chunk chain end to end.
+    # Whole-file proof: walk the chunk chain end to end,
+    # remembering each chunk's declared payload length so
+    # later structural checks read the walk's own record
+    # instead of searching the raw bytes a second time.
     pos = SIGNATURE_LEN
     seen = []
+    payload_lengths = {}
     while pos < len(data):
         assert pos + CHUNK_HEADER_LEN <= len(data), (
             f"{stage}: truncated chunk header"
@@ -184,6 +188,7 @@ def validate(data, stage):
         ) & CRC_MASK
         assert crc_actual == crc_stored, f"{stage}: bad CRC in {ctype!r}"
         seen.append(ctype)
+        payload_lengths.setdefault(ctype, []).append(length)
         pos = end
     assert pos == len(data), f"{stage}: trailing bytes after last chunk"
     assert seen[0] == CHUNK_IHDR, f"{stage}: IHDR not first"
@@ -207,10 +212,16 @@ def validate(data, stage):
         # A palette chunk holds whole RGB triples, at most 256
         # of them; anything else means the reviewed image was
         # re-encoded differently than the palette we checked.
-        plte_at = data.index(CHUNK_PLTE)
-        (plte_length,) = struct.unpack(">I", data[plte_at - 4:plte_at])
+        plte_length = payload_lengths[CHUNK_PLTE][0]
         assert plte_length % 3 == 0, f"{stage}: PLTE length {plte_length}"
         assert 0 < plte_length <= 768, f"{stage}: PLTE length {plte_length}"
+        # The palette must also fit the declared bit depth:
+        # an 8-bit palette image may carry at most 256
+        # colours, a 4-bit one at most 16, and so on.
+        max_colours = 1 << bit_depth
+        assert plte_length // 3 <= max_colours, (
+            f"{stage}: {plte_length // 3} colours over bit-depth cap"
+        )
     return data
 
 
