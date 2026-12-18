@@ -204,6 +204,13 @@ def validate(data, stage):
         assert seen.index(CHUNK_PLTE) < seen.index(CHUNK_IDAT), (
             f"{stage}: PLTE after IDAT"
         )
+        # A palette chunk holds whole RGB triples, at most 256
+        # of them; anything else means the reviewed image was
+        # re-encoded differently than the palette we checked.
+        plte_at = data.index(CHUNK_PLTE)
+        (plte_length,) = struct.unpack(">I", data[plte_at - 4:plte_at])
+        assert plte_length % 3 == 0, f"{stage}: PLTE length {plte_length}"
+        assert 0 < plte_length <= 768, f"{stage}: PLTE length {plte_length}"
     return data
 
 
